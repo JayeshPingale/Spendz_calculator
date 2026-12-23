@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="light"] {
+  --bg: #ffffff;
+  --bg-subtle: #f7f7f7;
+  --bg-muted: #efefef;
+  --fg: #0a0a0a;
+  --fg-muted: #525252;
+  --fg-subtle: #737373;
+  --border: #e5e5e5;
+  --border-strong: #0a0a0a;
+  --btn-bg: #0a0a0a;
+  --btn-fg: #ffffff;
+  --btn-hover: #262626;
+  --th-bg: #0a0a0a;
+  --th-fg: #ffffff;
+  --total-bg: #efefef;
+  --total-fg: #0a0a0a;
+  --row-hover: #f5f5f5;
+}
+
+[data-theme="dark"] {
+  --bg: #0a0a0a;
+  --bg-subtle: #141414;
+  --bg-muted: #1f1f1f;
+  --fg: #fafafa;
+  --fg-muted: #a3a3a3;
+  --fg-subtle: #737373;
+  --border: #262626;
+  --border-strong: #fafafa;
+  --btn-bg: #fafafa;
+  --btn-fg: #0a0a0a;
+  --btn-hover: #e5e5e5;
+  --th-bg: #fafafa;
+  --th-fg: #0a0a0a;
+  --total-bg: #1f1f1f;
+  --total-fg: #fafafa;
+  --row-hover: #171717;
+}
+
+html,
+body {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-subtle);
+  color: var(--fg);
+  margin: 0;
+  padding: 0;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@layer components {
+  .bw-card {
+    background-color: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+
+  .bw-input {
+    width: 100%;
+    background-color: var(--bg);
+    color: var(--fg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    outline: none;
+    transition: border-color 0.15s ease;
+  }
+
+  .bw-input:focus {
+    border-color: var(--border-strong);
+  }
+
+  .bw-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    background-color: var(--btn-bg);
+    color: var(--btn-fg);
+    border: 1px solid var(--btn-bg);
+    border-radius: 6px;
+    padding: 0.5rem 0.95rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s ease, opacity 0.15s ease;
+  }
+
+  .bw-btn:hover:not(:disabled) {
+    background-color: var(--btn-hover);
+  }
+
+  .bw-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .bw-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    background-color: var(--bg);
+    color: var(--fg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.5rem 0.95rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .bw-btn-outline:hover:not(:disabled) {
+    background-color: var(--bg-muted);
+    border-color: var(--border-strong);
+  }
+}
+
+.bw-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.bw-table thead th {
+  background-color: var(--th-bg);
+  color: var(--th-fg);
+  font-weight: 600;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.65rem 0.85rem;
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.bw-table tbody td {
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.bw-table tbody tr:hover td {
+  background-color: var(--row-hover);
+}
+
+.bw-table tfoot td {
+  background-color: var(--total-bg);
+  color: var(--total-fg);
+  font-weight: 700;
+  padding: 0.65rem 0.85rem;
+  border-top: 2px solid var(--border-strong);
+}
